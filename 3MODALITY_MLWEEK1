@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TM Object Recognition: Phone & Socket</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            padding-top: 20px;
+            background-color: #f4f7f6;
+        }
+        
+        #webcam-container {
+            /* Ensures the container respects the 500x500 size */
+            width: 500px; 
+            height: 500px;
+            margin: 20px auto;
+            border: 5px solid #007bff;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            border-radius: 8px;
+            overflow: hidden; /* Important for clean display */
+        }
+        
+        #webcam-container canvas {
+            display: block;
+        }
+        
+        button {
+            padding: 12px 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+        
+        button:hover:not(:disabled) {
+            background-color: #218838;
+        }
+        
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        #label-container {
+            margin-top: 15px;
+            font-size: 1.1em;
+            color: #333;
+            min-height: 25px; 
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>📱 Teachable Machine Object Recognizer 🔌</h1>
+    <p>Click "Start Detection" to begin. The class name will be overlaid on the live video feed.</p>
+    <button type="button" onclick="init()">Start Detection</button>
+
+    <div id="webcam-container"></div>
+    
+    <div id="label-container">Loading...</div>
+
+    <script src="
